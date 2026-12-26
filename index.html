@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nour — Video Editor &amp; Graphic Designer</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; img-src 'self' data: https://github.com https://release-assets.githubusercontent.com; media-src 'self' blob: https://github.com https://release-assets.githubusercontent.com; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'sha256-/k6mOsVgcPkzjFvY2rAIxJDeGlmiKvZNoEVISzkORYo='; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; img-src 'self' data: https://github.com https://release-assets.githubusercontent.com; media-src 'self' blob: https://github.com https://release-assets.githubusercontent.com; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'sha256-13BO5Xc2tBY00tlUWh1Ya/fCaq8e8shYtEYLXzl/v68='; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#171512">
 <meta name="description" content="Portfolio of Nour Emad — video editor, motion designer, and 3D visual artist based in Egypt. Podcast edits, narrative reels, AI films, digital artwork, and Blender product renders.">
@@ -652,7 +652,6 @@
   .social-row a:hover::after{width:100%;}
 
   .contact-form{padding:30px;border:1px solid var(--line-ink);border-radius:18px;background:rgba(255,255,255,.035);}
-  .form-honey{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;}
   .form-group{margin-bottom:22px;}
   .form-group label{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted-on-ink);margin-bottom:10px;}
   .form-group input,.form-group textarea{
@@ -662,12 +661,24 @@
   }
   .form-group input:focus,.form-group textarea:focus{border-color:var(--accent);background:rgba(255,255,255,.025);outline:none;}
   .form-group input:focus-visible,.form-group textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .form-group.is-invalid input,.form-group.is-invalid textarea{border-bottom-color:#f0a18a;}
   .form-group textarea{resize:vertical;min-height:90px;}
-  .form-note{font-size:13px;color:var(--muted-on-ink);margin-top:18px;}
-  #formError{display:none;color:#f0a18a;}
-  #formError.show{display:block;}
+  #cfSubmit:disabled{opacity:.72;cursor:wait;}
+  #cfSubmit.is-sent{background:var(--accent);color:var(--ink);}
+  .form-note{font-size:13.5px;line-height:1.5;color:var(--muted-on-ink);margin-top:18px;}
+  #formError{
+    display:none;align-items:flex-start;gap:10px;
+    color:#f4b39e;background:rgba(240,161,138,.09);border:1px solid rgba(240,161,138,.32);
+    border-radius:10px;padding:12px 14px;
+  }
+  #formError.show{display:flex;}
   #formError a{text-decoration:underline;color:var(--accent-2);}
-  .form-success{display:none;align-items:center;gap:10px;color:var(--accent);font-size:14px;margin-top:18px;}
+  .form-success{
+    display:none;align-items:center;gap:10px;
+    color:#f3d2b0;background:rgba(201,143,90,.12);border:1px solid rgba(201,143,90,.38);
+    border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;margin-top:18px;
+  }
+  .form-success svg{flex:0 0 auto;color:var(--accent);}
   .form-success.show,.form-success:target{display:flex;}
 
   /* ---------- Footer ---------- */
@@ -1346,13 +1357,13 @@
         <a href="https://www.linkedin.com/in/nour-emad-eldin-9b161a333" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
     </div>
-    <form class="contact-form reveal" id="contactForm" action="https://formsubmit.co/nouremsf@gmail.com" method="POST">
+    <form class="contact-form reveal" id="contactForm" action="https://formsubmit.co/nouremsf@gmail.com" method="POST" novalidate>
       <input type="hidden" name="_subject" value="New Portfolio Inquiry — Nour Emad">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_url" value="https://nour-portfolio.github.io/">
       <input type="hidden" name="_next" value="https://nour-portfolio.github.io/#formSuccess">
-      <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <input type="hidden" name="_honey" value="">
       <div class="form-group">
         <label for="cf-name">Your Name</label>
         <input id="cf-name" name="name" type="text" maxlength="120" autocomplete="name" required>
@@ -1366,10 +1377,10 @@
         <textarea id="cf-msg" name="message" maxlength="4000" required></textarea>
       </div>
       <button type="submit" class="btn btn-solid" id="cfSubmit">Send Message</button>
-      <p class="form-note" id="formError" role="status" aria-live="polite">Could not send your message. Email me directly at <a href="mailto:Nouremsf@gmail.com">Nouremsf@gmail.com</a>.</p>
+      <p class="form-note" id="formError" role="alert" aria-live="assertive">Could not send your message. Email me directly at <a href="mailto:Nouremsf@gmail.com">Nouremsf@gmail.com</a>.</p>
       <p class="form-success" id="formSuccess" role="status" aria-live="polite">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
-        Message received — I'll get back to you shortly.
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+        <span>Message sent — I'll get back to you shortly.</span>
       </p>
     </form>
   </div>
@@ -1778,29 +1789,79 @@
     });
   }
 
-  // Async contact form submission with real FormSubmit JSON status verification
+  // Async contact form submission with explicit inline validation, timeout, and FormSubmit JSON verification
   const contactForm = document.getElementById('contactForm');
   const cfSubmit = document.getElementById('cfSubmit');
   const formSuccess = document.getElementById('formSuccess');
   const formError = document.getElementById('formError');
   const defaultFormErrorHtml = formError ? formError.innerHTML : '';
   if(contactForm && cfSubmit && typeof window.fetch === 'function'){
+    const nameInput = document.getElementById('cf-name');
+    const emailInput = document.getElementById('cf-email');
+    const msgInput = document.getElementById('cf-msg');
+    const originalLabel = cfSubmit.textContent;
+    let sentResetTimer = 0;
+
+    const clearFieldError = (input) => {
+      input?.closest('.form-group')?.classList.remove('is-invalid');
+    };
+    const showFormError = (msg, isHtml = false, focusInput = null) => {
+      formSuccess?.classList.remove('show');
+      if(formError){
+        if(isHtml) formError.innerHTML = msg;
+        else formError.textContent = msg;
+        formError.classList.add('show');
+      }
+      if(focusInput){
+        focusInput.closest('.form-group')?.classList.add('is-invalid');
+        focusInput.focus();
+      }
+    };
+
+    [nameInput, emailInput, msgInput].forEach(el => {
+      el?.addEventListener('input', () => clearFieldError(el));
+    });
+
     contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if(contactForm.elements._honey?.value) return;
-      const originalLabel = cfSubmit.textContent;
-      cfSubmit.disabled = true;
-      cfSubmit.textContent = 'Sending...';
+      if(sentResetTimer){
+        window.clearTimeout(sentResetTimer);
+        sentResetTimer = 0;
+        cfSubmit.classList.remove('is-sent');
+        cfSubmit.textContent = originalLabel;
+      }
+      [nameInput, emailInput, msgInput].forEach(clearFieldError);
       formSuccess?.classList.remove('show');
       if(formError){
         formError.innerHTML = defaultFormErrorHtml;
         formError.classList.remove('show');
       }
+
+      const nameVal = nameInput?.value.trim() || '';
+      const emailVal = emailInput?.value.trim() || '';
+      const msgVal = msgInput?.value.trim() || '';
+      if(!nameVal){
+        showFormError('Please enter your name.', false, nameInput);
+        return;
+      }
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailVal)){
+        showFormError('Please enter a valid email address (for example, name@domain.com).', false, emailInput);
+        return;
+      }
+      if(!msgVal){
+        showFormError('Please write a few details about your project.', false, msgInput);
+        return;
+      }
+
+      cfSubmit.disabled = true;
+      cfSubmit.textContent = 'Sending...';
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      const timeoutId = controller ? window.setTimeout(() => controller.abort(), 15000) : 0;
       try {
         const payload = {
-          name: contactForm.elements.name.value.trim(),
-          email: contactForm.elements.email.value.trim(),
-          message: contactForm.elements.message.value.trim(),
+          name: nameVal,
+          email: emailVal,
+          message: msgVal,
           _subject: 'New Portfolio Inquiry — Nour Emad',
           _template: 'table',
           _captcha: 'false',
@@ -1809,25 +1870,41 @@
         const res = await fetch('https://formsubmit.co/ajax/nouremsf@gmail.com', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify(payload),
+          signal: controller?.signal
         });
         let data = null;
         try { data = await res.json(); } catch {}
         const delivered = res.ok && data && (data.success === true || data.success === 'true');
         if(!delivered){
           const apiMsg = typeof data?.message === 'string' ? data.message : '';
-          if(formError && /activat/i.test(apiMsg)){
-            formError.innerHTML = 'This form is waiting for one-time email activation on <strong>Nouremsf@gmail.com</strong> (check Spam for FormSubmit), or email <a href="mailto:Nouremsf@gmail.com">Nouremsf@gmail.com</a> directly.';
+          if(/activat/i.test(apiMsg)){
+            showFormError('This form is waiting for one-time email activation on <strong>Nouremsf@gmail.com</strong> (check Spam for FormSubmit), or email <a href="mailto:Nouremsf@gmail.com">Nouremsf@gmail.com</a> directly.', true);
+          } else {
+            showFormError(defaultFormErrorHtml, true);
           }
-          throw new Error(apiMsg || 'Request failed');
+          return;
         }
         contactForm.reset();
         formSuccess?.classList.add('show');
-      } catch {
-        formError?.classList.add('show');
+        formSuccess?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        cfSubmit.classList.add('is-sent');
+        cfSubmit.textContent = '✓ Sent';
+        sentResetTimer = window.setTimeout(() => {
+          cfSubmit.classList.remove('is-sent');
+          cfSubmit.textContent = originalLabel;
+          sentResetTimer = 0;
+        }, 2800);
+      } catch (err) {
+        if(err && err.name === 'AbortError'){
+          showFormError('The request timed out. Please try again or email <a href="mailto:Nouremsf@gmail.com">Nouremsf@gmail.com</a> directly.', true);
+        } else {
+          showFormError(defaultFormErrorHtml, true);
+        }
       } finally {
+        if(timeoutId) window.clearTimeout(timeoutId);
         cfSubmit.disabled = false;
-        cfSubmit.textContent = originalLabel;
+        if(!cfSubmit.classList.contains('is-sent')) cfSubmit.textContent = originalLabel;
       }
     });
   }
