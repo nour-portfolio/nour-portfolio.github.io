@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nour — Video Editor &amp; Graphic Designer</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; img-src 'self' data: https://github.com https://release-assets.githubusercontent.com; media-src 'self' blob: https://github.com https://release-assets.githubusercontent.com; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'sha256-ZdXgYHM7myjZWaG5zAwVYh0mCgUr9ORGgGBrXrFES2I='; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; img-src 'self' data: https://github.com https://release-assets.githubusercontent.com; media-src 'self' blob: https://github.com https://release-assets.githubusercontent.com; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'sha256-ZxaGLDkX9fyZ98+PRMSIL/b106f1lxl1lRZhbJeKJjE='; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#171512">
 <meta name="description" content="Portfolio of Nour Emad — video editor, motion designer, and 3D visual artist based in Egypt. Podcast edits, narrative reels, AI films, digital artwork, and Blender product renders.">
@@ -261,6 +261,14 @@
     background:rgba(23,21,18,.6);
   }
   .modal-counter:empty{display:none;}
+  .modal-switch{
+    flex:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+    padding:7px 13px;border-radius:999px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--accent-2);background:rgba(201,143,90,.12);border:1px solid rgba(227,188,144,.36);
+    transition:background .25s var(--ease),border-color .25s var(--ease),color .25s ease,transform .25s var(--ease);
+  }
+  .modal-switch:hover{background:var(--accent);border-color:var(--accent);color:var(--ink);transform:translateY(-1px);}
+  .modal-switch[hidden]{display:none;}
   .modal-close{
     pointer-events:auto;flex:none;width:44px;height:44px;border-radius:50%;
     display:grid;place-items:center;font-size:26px;line-height:1;
@@ -558,6 +566,25 @@
   .work-body{display:flex;flex:1;flex-direction:column;padding:24px 24px 26px;}
   .work-body h3{font-size:20px;margin-bottom:8px;letter-spacing:-.02em;line-height:1.28;}
   .work-desc{color:var(--muted-on-paper);font-size:14.5px;}
+  .work-gallery{margin-top:14px;padding-top:12px;border-top:1px solid var(--line-paper);}
+  .work-gallery__head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px;}
+  .work-gallery__label{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted-on-paper);white-space:nowrap;}
+  .work-gallery__open{
+    font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--accent-deep);padding:2px 0;white-space:nowrap;transition:color .2s ease;
+  }
+  .work-gallery__open:hover{color:var(--ink-text);}
+  .work-gallery__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}
+  .work-gallery__item{
+    position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;
+    border-radius:6px;overflow:hidden;background:#0d0d0d;
+    border:1px solid rgba(33,29,24,.16);cursor:zoom-in;
+    transition:border-color .25s var(--ease),transform .25s var(--ease),box-shadow .25s var(--ease);
+  }
+  .work-gallery__item img{width:100%;height:100%;object-fit:cover;transition:transform .35s var(--ease);}
+  .work-gallery__item:hover{border-color:var(--accent);transform:translateY(-1px);box-shadow:0 6px 14px rgba(33,29,24,.18);}
+  .work-gallery__item:hover img{transform:scale(1.07);}
+  .work-gallery__item:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
   .project-notes{margin-top:14px;padding-top:12px;border-top:1px solid var(--line-paper);font-size:13px;}
   .project-notes summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:var(--accent-deep);font-weight:600;list-style:none;}
   .project-notes summary::-webkit-details-marker{display:none;}
@@ -782,6 +809,7 @@
       <span class="modal-title" id="lightboxTitle"></span>
     </div>
     <div class="modal-actions">
+      <button type="button" class="modal-switch mono" id="lightboxToVideo" hidden>Watch Animation</button>
       <span class="modal-counter mono" id="lightboxCounter"></span>
       <button type="button" class="modal-close" id="lightboxClose" aria-label="Close image preview">&times;</button>
     </div>
@@ -802,6 +830,7 @@
       <span class="modal-title" id="videoModalTitle"></span>
     </div>
     <div class="modal-actions">
+      <button type="button" class="modal-switch mono" id="videoToGallery" hidden>8 Stills</button>
       <span class="modal-counter mono" id="videoModalCounter"></span>
       <button type="button" class="modal-close" id="videoClose" aria-label="Close video player">&times;</button>
     </div>
@@ -896,11 +925,11 @@
       <p>A curated archive of podcast cuts, atmospheric reels, AI narratives, digital art, and 3D product renders.</p>
     </div>
     <div class="filter-tabs reveal" role="group" aria-label="Filter selected work">
-      <button type="button" class="filter-tab active" data-filter="all" aria-pressed="true">All work <span class="filter-count">16</span></button>
+      <button type="button" class="filter-tab active" data-filter="all" aria-pressed="true">All work <span class="filter-count">17</span></button>
       <button type="button" class="filter-tab" data-filter="podcast" aria-pressed="false">Podcasts <span class="filter-count">4</span></button>
       <button type="button" class="filter-tab" data-filter="cinematic" aria-pressed="false">Cinematic <span class="filter-count">8</span></button>
       <button type="button" class="filter-tab" data-filter="ai" aria-pressed="false">AI Films <span class="filter-count">2</span></button>
-      <button type="button" class="filter-tab" data-filter="design" aria-pressed="false">Design &amp; 3D <span class="filter-count">2</span></button>
+      <button type="button" class="filter-tab" data-filter="design" aria-pressed="false">Design &amp; 3D <span class="filter-count">3</span></button>
     </div>
     <div class="work-timeline reveal" id="workTimeline">
       <div class="work-timeline__head">
@@ -909,7 +938,7 @@
           <span class="work-timeline__hint">Scroll through the archive or pick any marker to jump.</span>
         </div>
         <div class="work-timeline__current">
-          <span class="work-timeline__count mono"><strong id="workTimelineCurrent">01</strong> / <span id="workTimelineTotal">16</span></span>
+          <span class="work-timeline__count mono"><strong id="workTimelineCurrent">01</strong> / <span id="workTimelineTotal">17</span></span>
           <span class="work-timeline__title" id="workTimelineTitle">Selected work</span>
         </div>
       </div>
@@ -1254,6 +1283,59 @@
         </div>
       </article>
 
+      <article class="work-card reveal" data-cat="design" id="projectRaccoonCity">
+        <div class="work-thumb has-video" tabindex="0" role="button" aria-label="Play Raccoon City 3D Blender animation" data-video="web-media/raccoon-city/raccoon-city-anim.mp4" data-gallery-card="projectRaccoonCity">
+          <span class="cat-tag">3D · Blender</span>
+          <img class="work-thumb__bg" src="web-media/raccoon-city/01-main-street.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img src="web-media/raccoon-city/01-main-street.jpg" alt="Raccoon City rainy nocturnal main street 3D environment in Blender" loading="lazy" decoding="async">
+          <div class="play-btn" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg></div>
+        </div>
+        <div class="work-body">
+          <h3>Raccoon City</h3>
+          <p class="work-desc">A 1990s horror city built in Blender — rain-soaked streets, neon storefronts, volumetric fog, and a full night animation.</p>
+          <div class="work-gallery" aria-label="Raccoon City still renders">
+            <div class="work-gallery__head">
+              <span class="work-gallery__label mono">8 Stills</span>
+              <button type="button" class="work-gallery__open" data-open-gallery="projectRaccoonCity">View all</button>
+            </div>
+            <div class="work-gallery__grid">
+              <button type="button" class="work-gallery__item" data-full="web-media/raccoon-city/01-main-street.jpg" data-caption="Raccoon City — Main Street" aria-label="Open render 1: Raccoon City Main Street">
+                <img src="web-media/raccoon-city/01-main-street.jpg" alt="Raccoon City wet main street with Starlight Motel and police cruiser" loading="lazy" decoding="async">
+              </button>
+              <button type="button" class="work-gallery__item" data-full="web-media/raccoon-city/02-aerial-city.jpg" data-caption="Raccoon City — Aerial Intersection" aria-label="Open render 2: Raccoon City Aerial Intersection">
+                <img src="web-media/raccoon-city/02-aerial-city.jpg" alt="Aerial view of Raccoon City intersection and R.P.D. precinct at night" loading="lazy" decoding="async">
+              </button>
+              <button type="button" class="work-gallery__item" data-full="web-media/raccoon-city/03-rpd-facade.jpg" data-caption="Raccoon City — R.P.D. Precinct" aria-label="Open render 3: R.P.D. Precinct Façade">
+                <img src="web-media/raccoon-city/03-rpd-facade.jpg" alt="R.P.D. police station façade with illuminated clock tower and brick columns" loading="lazy" decoding="async">
+              </button>
+              <button type="button" class="work-gallery__item" data-full="web-media/raccoon-city/04-police-cruiser.jpg" data-caption="Raccoon City — Police Cruiser" aria-label="Open render 4: Police Cruiser in Rain">
+                <img src="web-media/raccoon-city/04-police-cruiser.jpg" alt="Police cruiser with red flashing lightbar reflected in rain puddles" loading="lazy" decoding="async">
+              </button>
+              <button type="button" class="work-gallery__item" data-full="web-media/raccoon-city/05-starlight-motel.jpg" data-caption="Raccoon City — Starlight Motel" aria-label="Open render 5: Starlight Motel Neon">
+                <img src="web-media/raccoon-city/05-starlight-motel.jpg" alt="Vertical pink and cyan Starlight Motel neon sign with fire escape" loading="lazy" decoding="async">
+              </button>
+              <button type="button" class="work-gallery__item" data-full="web-media/raccoon-city/06-pharmacy.jpg" data-caption="Raccoon City — Pharmacy &amp; Phone Booth" aria-label="Open render 6: Pharmacy Storefront and Phone Booth">
+                <img src="web-media/raccoon-city/06-pharmacy.jpg" alt="Green neon Pharmacy storefront and glowing street phone booth in rain" loading="lazy" decoding="async">
+              </button>
+              <button type="button" class="work-gallery__item" data-full="web-media/raccoon-city/07-vhs-diner.jpg" data-caption="Raccoon City — VHS Video &amp; Midnight Diner" aria-label="Open render 7: VHS Video and Midnight Diner">
+                <img src="web-media/raccoon-city/07-vhs-diner.jpg" alt="VHS Video and Midnight Diner neon storefronts reflected in wet asphalt" loading="lazy" decoding="async">
+              </button>
+              <button type="button" class="work-gallery__item" data-full="web-media/raccoon-city/08-gun-shop.jpg" data-caption="Raccoon City — Gun Shop" aria-label="Open render 8: Gun Shop Neon Storefront">
+                <img src="web-media/raccoon-city/08-gun-shop.jpg" alt="Red and amber Gun Shop neon sign reflecting across rain-slicked street" loading="lazy" decoding="async">
+              </button>
+            </div>
+          </div>
+          <details class="project-notes">
+            <summary>Project notes</summary>
+            <div class="project-notes__body">
+              <p><strong>Role</strong><span>3D Environment · Lighting · Animation</span></p>
+              <p><strong>Approach</strong><span>Modeled the R.P.D. precinct, modular storefronts, neon signage, police cruiser, and street props in Blender — unified with procedural rain puddles, volumetric fog, and nocturnal camera motion.</span></p>
+            </div>
+          </details>
+          <div class="work-spec mono">3D ENVIRONMENT · 1 ANIMATION + 8 STILLS</div>
+        </div>
+      </article>
+
     </div>
   </div>
 </section>
@@ -1581,38 +1663,73 @@
     document.body.classList.toggle('modal-open', anyOpen);
   }
 
-  // Lightbox — click any work photo to view it full size, with Prev/Next navigation
+  // Lightbox — click any work photo or multi-frame project gallery to inspect full size, with Prev/Next navigation
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxClose = document.getElementById('lightboxClose');
   const lightboxTitle = document.getElementById('lightboxTitle');
   const lightboxCat = document.getElementById('lightboxCat');
   const lightboxCounter = document.getElementById('lightboxCounter');
+  const lightboxToVideo = document.getElementById('lightboxToVideo');
   const lightboxPrev = document.getElementById('lightboxPrev');
   const lightboxNext = document.getElementById('lightboxNext');
   const allWorkPhotos = Array.from(document.querySelectorAll('.work-photo'));
   let lightboxTrigger = null;
   let lightboxList = [];
   let lightboxIndex = 0;
+  let lightboxLinkedVideoThumb = null;
 
   function renderLightboxItem(){
-    const img = lightboxList[lightboxIndex];
-    if(!img) return;
-    const card = img.closest('.work-card');
-    lightboxImg.src = img.src;
-    lightboxImg.alt = img.alt;
-    lightboxTitle.textContent = card?.querySelector('.work-body h3')?.textContent.trim() || img.alt || 'Design Preview';
-    lightboxCat.textContent = card?.querySelector('.cat-tag')?.textContent.trim() || 'Design';
+    const item = lightboxList[lightboxIndex];
+    if(!item) return;
+    lightboxImg.src = item.src;
+    lightboxImg.alt = item.alt;
+    lightboxTitle.textContent = item.title;
+    lightboxCat.textContent = item.cat;
     const hasMulti = lightboxList.length > 1;
     lightboxCounter.textContent = hasMulti ? String(lightboxIndex + 1).padStart(2, '0') + ' / ' + String(lightboxList.length).padStart(2, '0') : '';
     lightboxPrev.hidden = !hasMulti;
     lightboxNext.hidden = !hasMulti;
+    lightboxToVideo.hidden = !lightboxLinkedVideoThumb;
   }
   function openLightbox(img, triggerEl, useAll){
     const visiblePhotos = allWorkPhotos.filter(p => !p.closest('.work-card')?.classList.contains('hide'));
-    lightboxList = (!useAll && visiblePhotos.includes(img)) ? visiblePhotos : allWorkPhotos;
-    lightboxIndex = Math.max(0, lightboxList.indexOf(img));
+    const photoNodes = (!useAll && visiblePhotos.includes(img)) ? visiblePhotos : allWorkPhotos;
+    lightboxList = photoNodes.map(node => {
+      const card = node.closest('.work-card');
+      return {
+        src: node.src,
+        alt: node.alt,
+        title: card?.querySelector('.work-body h3')?.textContent.trim() || node.alt || 'Design Preview',
+        cat: card?.querySelector('.cat-tag')?.textContent.trim() || 'Design'
+      };
+    });
+    lightboxIndex = Math.max(0, photoNodes.indexOf(img));
+    lightboxLinkedVideoThumb = null;
     lightboxTrigger = triggerEl || img;
+    renderLightboxItem();
+    lightbox.classList.add('show');
+    syncModalBodyLock();
+    lightboxClose.focus();
+  }
+  function openProjectGallery(card, startIndex = 0, triggerEl = null){
+    if(!card) return;
+    const items = Array.from(card.querySelectorAll('.work-gallery__item'));
+    if(!items.length) return;
+    const fallbackTitle = card.querySelector('.work-body h3')?.textContent.trim() || 'Project Gallery';
+    const cat = card.querySelector('.cat-tag')?.textContent.trim() || '3D · Blender';
+    lightboxList = items.map((btn, idx) => {
+      const img = btn.querySelector('img');
+      return {
+        src: btn.dataset.full || img?.src || '',
+        alt: img?.alt || fallbackTitle,
+        title: btn.dataset.caption || (fallbackTitle + ' — Frame ' + String(idx + 1).padStart(2, '0')),
+        cat
+      };
+    });
+    lightboxIndex = Math.max(0, Math.min(startIndex, lightboxList.length - 1));
+    lightboxLinkedVideoThumb = card.querySelector('.work-thumb[data-video]');
+    lightboxTrigger = triggerEl || items[lightboxIndex];
     renderLightboxItem();
     lightbox.classList.add('show');
     syncModalBodyLock();
@@ -1623,12 +1740,15 @@
     lightboxIndex = (lightboxIndex + delta + lightboxList.length) % lightboxList.length;
     renderLightboxItem();
   }
-  function closeLightbox(){
+  function closeLightbox(restoreFocus = true){
     if(!lightbox.classList.contains('show')) return;
     lightbox.classList.remove('show');
     lightboxImg.removeAttribute('src');
+    lightboxLinkedVideoThumb = null;
+    lightboxToVideo.hidden = true;
     syncModalBodyLock();
-    if(lightboxTrigger){ lightboxTrigger.focus({preventScroll:true}); lightboxTrigger = null; }
+    if(restoreFocus && lightboxTrigger){ lightboxTrigger.focus({preventScroll:true}); }
+    lightboxTrigger = null;
   }
   allWorkPhotos.forEach(img => {
     img.addEventListener('click', () => openLightbox(img));
@@ -1636,11 +1756,31 @@
       if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openLightbox(img); }
     });
   });
+  document.querySelectorAll('.work-gallery').forEach(gallery => {
+    const card = gallery.closest('.work-card');
+    const items = Array.from(gallery.querySelectorAll('.work-gallery__item'));
+    items.forEach((btn, idx) => {
+      btn.addEventListener('click', () => openProjectGallery(card, idx, btn));
+    });
+  });
+  document.querySelectorAll('[data-open-gallery]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = document.getElementById(btn.dataset.openGallery);
+      openProjectGallery(card, 0, btn);
+    });
+  });
+  lightboxToVideo.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const targetThumb = lightboxLinkedVideoThumb;
+    const savedTrigger = lightboxTrigger;
+    closeLightbox(false);
+    if(targetThumb) openVideo(targetThumb, savedTrigger || targetThumb);
+  });
   lightboxImg.addEventListener('click', (e) => e.stopPropagation());
   lightboxPrev.addEventListener('click', (e) => { e.stopPropagation(); stepLightbox(-1); });
   lightboxNext.addEventListener('click', (e) => { e.stopPropagation(); stepLightbox(1); });
-  lightbox.addEventListener('click', closeLightbox);
-  lightboxClose.addEventListener('click', (e) => { e.stopPropagation(); closeLightbox(); });
+  lightbox.addEventListener('click', () => closeLightbox(true));
+  lightboxClose.addEventListener('click', (e) => { e.stopPropagation(); closeLightbox(true); });
 
   // Lightweight hover previews: load only the one clip under the pointer, and unload it on exit.
   const previewEnabled = window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
@@ -1688,11 +1828,13 @@
   const videoModalTitle = document.getElementById('videoModalTitle');
   const videoModalCat = document.getElementById('videoModalCat');
   const videoModalCounter = document.getElementById('videoModalCounter');
+  const videoToGallery = document.getElementById('videoToGallery');
   const videoPrev = document.getElementById('videoPrev');
   const videoNext = document.getElementById('videoNext');
   let videoTrigger = null;
   let videoList = [];
   let videoIndex = 0;
+  let videoLinkedGalleryCard = null;
 
   function loadCurrentVideo(){
     const thumb = videoList[videoIndex];
@@ -1707,6 +1849,10 @@
     videoModalCounter.textContent = hasMulti ? String(videoIndex + 1).padStart(2, '0') + ' / ' + String(videoList.length).padStart(2, '0') : '';
     videoPrev.hidden = !hasMulti;
     videoNext.hidden = !hasMulti;
+    videoLinkedGalleryCard = thumb.dataset.galleryCard ? document.getElementById(thumb.dataset.galleryCard) : null;
+    const galleryCount = videoLinkedGalleryCard ? videoLinkedGalleryCard.querySelectorAll('.work-gallery__item').length : 0;
+    videoToGallery.hidden = galleryCount === 0;
+    if(galleryCount > 0) videoToGallery.textContent = galleryCount + ' Stills';
     if(cropRatio){
       videoPlayer.classList.add('crop-letterbox');
       videoPlayer.style.setProperty('--video-crop-ratio', cropRatio);
@@ -1734,7 +1880,7 @@
     videoIndex = (videoIndex + delta + videoList.length) % videoList.length;
     loadCurrentVideo();
   }
-  function closeVideo(){
+  function closeVideo(restoreFocus = true){
     if(!videoModal.classList.contains('show')) return;
     videoPlayer.pause();
     videoPlayer.removeAttribute('src');
@@ -1742,8 +1888,11 @@
     videoPlayer.classList.remove('crop-letterbox');
     videoPlayer.style.removeProperty('--video-crop-ratio');
     videoModal.classList.remove('show');
+    videoLinkedGalleryCard = null;
+    videoToGallery.hidden = true;
     syncModalBodyLock();
-    if(videoTrigger){ videoTrigger.focus({preventScroll:true}); videoTrigger = null; }
+    if(restoreFocus && videoTrigger){ videoTrigger.focus({preventScroll:true}); }
+    videoTrigger = null;
   }
   allVideoThumbs.forEach(t => {
     t.addEventListener('click', () => { stopHoverPreview(t); openVideo(t); });
@@ -1751,10 +1900,17 @@
       if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); stopHoverPreview(t); openVideo(t); }
     });
   });
+  videoToGallery.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const targetCard = videoLinkedGalleryCard;
+    const savedTrigger = videoTrigger;
+    closeVideo(false);
+    if(targetCard) openProjectGallery(targetCard, 0, savedTrigger);
+  });
   videoPrev.addEventListener('click', (e) => { e.stopPropagation(); stepVideo(-1); });
   videoNext.addEventListener('click', (e) => { e.stopPropagation(); stepVideo(1); });
-  videoModal.addEventListener('click', (e) => { if(e.target === videoModal) closeVideo(); });
-  videoClose.addEventListener('click', closeVideo);
+  videoModal.addEventListener('click', (e) => { if(e.target === videoModal) closeVideo(true); });
+  videoClose.addEventListener('click', () => closeVideo(true));
   videoPlayer.addEventListener('loadeddata', () => videoModal.classList.remove('failed'));
   videoPlayer.addEventListener('error', () => { if(videoModal.classList.contains('show')) videoModal.classList.add('failed'); });
   document.addEventListener('keydown', (e) => {
