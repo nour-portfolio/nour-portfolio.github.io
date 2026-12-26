@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nour — Video Editor &amp; Graphic Designer</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; img-src 'self' data: https://github.com https://release-assets.githubusercontent.com; media-src 'self' blob: https://github.com https://release-assets.githubusercontent.com; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'sha256-13BO5Xc2tBY00tlUWh1Ya/fCaq8e8shYtEYLXzl/v68='; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; img-src 'self' data: https://github.com https://release-assets.githubusercontent.com; media-src 'self' blob: https://github.com https://release-assets.githubusercontent.com; font-src 'self' https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; script-src 'sha256-ZdXgYHM7myjZWaG5zAwVYh0mCgUr9ORGgGBrXrFES2I='; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#171512">
 <meta name="description" content="Portfolio of Nour Emad — video editor, motion designer, and 3D visual artist based in Egypt. Podcast edits, narrative reels, AI films, digital artwork, and Blender product renders.">
@@ -789,7 +789,7 @@
   <button type="button" class="modal-nav modal-prev" id="lightboxPrev" aria-label="Previous image">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
   </button>
-  <img src="" alt="" id="lightboxImg">
+  <img alt="" id="lightboxImg">
   <button type="button" class="modal-nav modal-next" id="lightboxNext" aria-label="Next image">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
   </button>
@@ -899,7 +899,7 @@
       <button type="button" class="filter-tab active" data-filter="all" aria-pressed="true">All work <span class="filter-count">16</span></button>
       <button type="button" class="filter-tab" data-filter="podcast" aria-pressed="false">Podcasts <span class="filter-count">4</span></button>
       <button type="button" class="filter-tab" data-filter="cinematic" aria-pressed="false">Cinematic <span class="filter-count">8</span></button>
-      <button type="button" class="filter-tab" data-filter="ai" aria-pressed="false">AI film <span class="filter-count">2</span></button>
+      <button type="button" class="filter-tab" data-filter="ai" aria-pressed="false">AI Films <span class="filter-count">2</span></button>
       <button type="button" class="filter-tab" data-filter="design" aria-pressed="false">Design &amp; 3D <span class="filter-count">2</span></button>
     </div>
     <div class="work-timeline reveal" id="workTimeline">
@@ -1626,7 +1626,7 @@
   function closeLightbox(){
     if(!lightbox.classList.contains('show')) return;
     lightbox.classList.remove('show');
-    lightboxImg.src = '';
+    lightboxImg.removeAttribute('src');
     syncModalBodyLock();
     if(lightboxTrigger){ lightboxTrigger.focus({preventScroll:true}); lightboxTrigger = null; }
   }
