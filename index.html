@@ -574,7 +574,7 @@
     color:var(--accent-deep);padding:2px 0;white-space:nowrap;transition:color .2s ease;
   }
   .work-gallery__open:hover{color:var(--ink-text);}
-  .work-gallery__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}
+  .work-gallery__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
   .work-gallery__item{
     position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;
     border-radius:6px;overflow:hidden;background:#0d0d0d;
@@ -830,7 +830,7 @@
       <span class="modal-title" id="videoModalTitle"></span>
     </div>
     <div class="modal-actions">
-      <button type="button" class="modal-switch mono" id="videoToGallery" hidden>4 Stills</button>
+      <button type="button" class="modal-switch mono" id="videoToGallery" hidden>6 Stills</button>
       <span class="modal-counter mono" id="videoModalCounter"></span>
       <button type="button" class="modal-close" id="videoClose" aria-label="Close video player">&times;</button>
     </div>
@@ -1295,7 +1295,7 @@
           <p class="work-desc">A photorealistic 1990s horror street built in Blender — weathered stone, wet asphalt reflections, neon storefronts, and a night animation.</p>
           <div class="work-gallery" aria-label="Raccoon City still renders">
             <div class="work-gallery__head">
-              <span class="work-gallery__label mono">4 Stills</span>
+              <span class="work-gallery__label mono">6 Stills</span>
               <button type="button" class="work-gallery__open" data-open-gallery="projectRaccoonCity">View all</button>
             </div>
             <div class="work-gallery__grid">
@@ -1311,6 +1311,12 @@
               <button type="button" class="work-gallery__item" data-full="web-media/raccoon-city/04-rpd-precinct.jpg" data-caption="Raccoon City — R.P.D. Precinct Façade" aria-label="Open render 4: R.P.D. Precinct Façade and Clock Tower">
                 <img src="web-media/raccoon-city/04-rpd-precinct.jpg" alt="Low-angle view of weathered stone R.P.D. police station columns and lit clock tower" loading="lazy" decoding="async">
               </button>
+              <button type="button" class="work-gallery__item" data-full="web-media/raccoon-city/05-pharmacy.jpg" data-caption="Raccoon City — Pharmacy &amp; Phone Booth" aria-label="Open render 5: Pharmacy Storefront and Phone Booth">
+                <img src="web-media/raccoon-city/05-pharmacy.jpg" alt="Weathered green neon Pharmacy storefront beside an illuminated street phone booth in rain" loading="lazy" decoding="async">
+              </button>
+              <button type="button" class="work-gallery__item" data-full="web-media/raccoon-city/06-motel-corridor.jpg" data-caption="Raccoon City — Motel &amp; Night Corridor" aria-label="Open render 6: Motel Sign and Rainy Night Street Corridor">
+                <img src="web-media/raccoon-city/06-motel-corridor.jpg" alt="Moody street corridor framed by vertical Motel neon and R.P.D. steps looking toward a patrol car" loading="lazy" decoding="async">
+              </button>
             </div>
           </div>
           <details class="project-notes">
@@ -1320,7 +1326,7 @@
               <p><strong>Approach</strong><span>Built the R.P.D. precinct, brick facades, neon storefronts, police cruiser, and back-alley props in Blender — layering weathered PBR textures, wet street puddles, falling rain, and atmospheric night lighting.</span></p>
             </div>
           </details>
-          <div class="work-spec mono">3D ENVIRONMENT · 1 ANIMATION + 4 STILLS</div>
+          <div class="work-spec mono">3D ENVIRONMENT · 1 ANIMATION + 6 STILLS</div>
         </div>
       </article>
 
