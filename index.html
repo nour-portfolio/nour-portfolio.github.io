@@ -520,7 +520,7 @@
   .work-thumb[data-fit="blur-contain"] .work-thumb__preview{
     position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;
     object-fit:contain!important;object-position:center!important;background:transparent!important;
-    filter:none!important;mix-blend-mode:normal!important;opacity:1!important;z-index:10!important;
+    filter:none!important;mix-blend-mode:normal!important;opacity:1!important;z-index:2!important;
   }
   .work-thumb[data-fit="blur-contain"].is-previewing>img:not(.work-thumb__backdrop){opacity:0;}
   .work-thumb[data-fit="blur-contain"].is-previewing>img.work-thumb__backdrop{opacity:0!important;visibility:hidden!important;}
@@ -925,9 +925,9 @@
       <p>A curated archive of podcast cuts, atmospheric reels, AI narratives, digital art, and 3D environments &amp; product renders.</p>
     </div>
     <div class="filter-tabs reveal" role="group" aria-label="Filter selected work">
-      <button type="button" class="filter-tab active" data-filter="all" aria-pressed="true">All Work <span class="filter-count">17</span></button>
+      <button type="button" class="filter-tab active" data-filter="all" aria-pressed="true">All Work <span class="filter-count">18</span></button>
       <button type="button" class="filter-tab" data-filter="podcast" aria-pressed="false">Podcasts <span class="filter-count">4</span></button>
-      <button type="button" class="filter-tab" data-filter="cinematic" aria-pressed="false">Cinematic <span class="filter-count">8</span></button>
+      <button type="button" class="filter-tab" data-filter="cinematic" aria-pressed="false">Cinematic <span class="filter-count">9</span></button>
       <button type="button" class="filter-tab" data-filter="ai" aria-pressed="false">AI Films <span class="filter-count">2</span></button>
       <button type="button" class="filter-tab" data-filter="design" aria-pressed="false">Design &amp; 3D <span class="filter-count">3</span></button>
     </div>
@@ -938,7 +938,7 @@
           <span class="work-timeline__hint">Scroll through the archive or pick any marker to jump.</span>
         </div>
         <div class="work-timeline__current">
-          <span class="work-timeline__count mono"><strong id="workTimelineCurrent">01</strong> / <span id="workTimelineTotal">17</span></span>
+          <span class="work-timeline__count mono"><strong id="workTimelineCurrent">01</strong> / <span id="workTimelineTotal">18</span></span>
           <span class="work-timeline__title" id="workTimelineTitle">Selected work</span>
         </div>
       </div>
@@ -1240,6 +1240,27 @@
             </div>
           </details>
           <div class="work-spec mono">URBAN NIGHT REEL</div>
+        </div>
+      </article>
+
+      <article class="work-card reveal" data-cat="cinematic">
+        <div class="work-thumb has-video" data-video="web-media/silent-notes.mp4" data-fit="blur-contain" role="button" tabindex="0" aria-label="Play Silent Notes editorial motion graphics essay">
+          <span class="cat-tag">Motion Graphics</span>
+          <img class="work-thumb__backdrop" src="web-media/thumbs/motion-silent-notes.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <img src="web-media/thumbs/motion-silent-notes.jpg" alt="Silent Notes — editorial paper-collage motion graphics frame with Polaroid and Arabic typography" loading="lazy" decoding="async">
+          <span class="play-btn" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+        </div>
+        <div class="work-body">
+          <h3>Silent Notes</h3>
+          <p class="work-desc">An editorial motion graphics essay exploring burnout, quiet persistence, and starting again — styled as a tactile paper journal.</p>
+          <details class="project-notes">
+            <summary>Project notes</summary>
+            <div class="project-notes__body">
+              <p><strong>Role</strong><span>Motion Design · Collage Animation · Kinetic Type</span></p>
+              <p><strong>Approach</strong><span>Combined vintage paper textures, Polaroid cutouts, hand-drawn markers, and expressive Arabic typography to pace a reflective narrative for vertical feeds.</span></p>
+            </div>
+          </details>
+          <div class="work-spec mono">MOTION ESSAY · 9:16 · 1:16</div>
         </div>
       </article>
 
